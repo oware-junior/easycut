@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EasyCut: turn long videos into shorts, free and with captions</title>
+  <meta name="description" content="Drop in a long video and EasyCut finds the best moments, follows the speaker, adds moving captions and writes the title and hashtags. Free, no sign-up, and your video stays on your device.">
+  <link rel="canonical" href="https://oware-junior.github.io/easycut/">
+  <link rel="icon" href="/easycut/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/easycut/icon-192.png">
+  <link rel="manifest" href="/easycut/site.webmanifest">
+  <meta name="theme-color" content="#ffe600">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EasyCut">
+  <meta property="og:title" content="EasyCut: turn long videos into shorts, free and with captions">
+  <meta property="og:description" content="Drop in a long video and EasyCut finds the best moments, follows the speaker, adds moving captions and writes the title and hashtags. Free, no sign-up, and your video stays on your device.">
+  <meta property="og:url" content="https://oware-junior.github.io/easycut/">
+  <meta property="og:image" content="https://oware-junior.github.io/easycut/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-3960268263986947">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3960268263986947" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"EasyCut","url":"https://oware-junior.github.io/easycut/","applicationCategory":"MultimediaApplication","operatingSystem":"Any, in a modern browser","browserRequirements":"Requires WebCodecs, as in current Chrome and Edge","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turns long videos into vertical shorts with captions, titles and hashtags, inside your browser.","featureList":["Finds the strongest moments","Follows the speaker","Moving captions","Titles and hashtags for TikTok, YouTube Shorts and Instagram"]}
+  </script>
+  <script type="module" crossorigin src="/easycut/assets/index-BMb5Xjb9.js"></script>
+  <link rel="modulepreload" crossorigin href="/easycut/assets/style-DvSfNake.js">
+  <link rel="stylesheet" crossorigin href="/easycut/assets/style-CN5dBQ5d.css">
+</head>
+<body class="home">
+  <header class="top">
+  <a class="brand" href="/easycut/"><img src="/easycut/icon-192.png" alt="" width="36" height="36">EasyCut</a>
+  <nav aria-label="Main"><a class="wide" href="/easycut/#spot">Try the game</a><a href="/easycut/#guides">Guides</a><a href="/easycut/#questions">Questions</a></nav>
+</header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1><span>Two hours in.</span> <span>The best minutes out.</span></h1>
+        <div class="hero-side">
+          <p>EasyCut finds the strongest moments in a long video, follows the speaker, adds moving captions, and writes the title and hashtags.</p>
+          <label class="button big" for="file">Choose a video</label>
+          <input id="file" class="sr" type="file" accept="video/*,.mkv,.mov,.mp4,.webm">
+          <p class="small">Or drop one anywhere on this page. Free, with no sign-up. Your video never leaves your device.</p>
+        </div>
+      </div>
+      <canvas id="stage" tabindex="0" role="img" aria-label="A speaker walks across a stage. A phone frame follows and shows the same scene as a vertical short with captions. Drag it, or use the left and right arrow keys."></canvas>
+    </section>
+
+    <section id="studio" class="studio" hidden aria-live="off">
+      <form id="setup" class="setup">
+        <div class="phone"><video id="source" muted playsinline loop></video><canvas id="sourceCaption" width="540" height="960"></canvas></div>
+        <div class="fields">
+          <h2 id="fileName"></h2>
+          <label class="field" for="speaker"><span>Who is speaking?</span>
+            <input id="speaker" type="text" maxlength="50" autocomplete="off" placeholder="Their name, for titles and hashtags">
+          </label>
+          <fieldset class="field"><legend>How many clips?</legend><div class="pick">
+            <label><input type="radio" name="count" value="3" checked><span>3</span></label>
+            <label><input type="radio" name="count" value="5"><span>5</span></label>
+            <label><input type="radio" name="count" value="10"><span>10</span></label>
+          </div></fieldset>
+          <fieldset class="field"><legend>How long should each one be?</legend><div class="pick">
+            <label><input type="radio" name="length" value="15-30"><span>15–30 s</span></label>
+            <label><input type="radio" name="length" value="30-60" checked><span>30–60 s</span></label>
+            <label><input type="radio" name="length" value="60-90"><span>60–90 s</span></label>
+          </div></fieldset>
+          <fieldset class="field"><legend>Captions</legend><div class="pick">
+            <label><input type="radio" name="look" value="sweep" checked><span>Sweep</span></label>
+            <label><input type="radio" name="look" value="box"><span>Highlight</span></label>
+            <label><input type="radio" name="look" value="single"><span>One word</span></label>
+            <label><input type="radio" name="look" value="off"><span>None</span></label>
+          </div></fieldset>
+          <fieldset class="field"><legend>Listening</legend><div class="pick">
+            <label><input type="radio" name="ear" value="quick" checked><span>Quick <small>29 MB</small></span></label>
+            <label><input type="radio" name="ear" value="better"><span>Careful <small>106 MB</small></span></label>
+          </div><p class="hint">Downloaded once, then kept on your device. Careful listens twice to the parts it picks, so captions and titles have fewer mistakes, above all with accents.</p></fieldset>
+          <div class="row"><button class="button" type="submit">Cut my video</button><label class="button quiet" for="file">Choose another</label></div>
+        </div>
+      </form>
+
+      <div id="work" class="work" hidden>
+        <div class="phone"><canvas id="live" width="270" height="480"></canvas></div>
+        <div class="status">
+          <h2 id="stageName" role="status"></h2>
+          <p id="stageNote" class="dim"></p>
+          <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <p id="heard" class="heard" aria-hidden="true"></p>
+          <button id="cancel" class="button quiet" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <div id="problem" class="problem" role="alert" hidden><p></p><label class="button" for="file">Choose another video</label></div>
+
+      <div id="results" hidden>
+        <div class="results-head"><h2 id="resultsName">Your clips</h2><div class="row"><button id="saveAll" class="button" type="button" hidden>Download all</button><label class="button quiet" for="file">Cut another video</label></div></div>
+        <ol id="clips" class="clips"></ol>
+      </div>
+    </section>
+
+    <section class="band game" id="spot">
+      <div class="wrap">
+        <h2>Can you spot the short?</h2>
+        <p class="lead">Here are six lines from a twenty-minute talk. Tap the one you would post.</p>
+        <div class="lines" id="lines"></div>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="band" id="captions">
+      <div class="wrap">
+        <h2>Words that move with the voice</h2>
+        <p class="lead">Most people watch with the sound off, so every clip gets captions timed to the speech. Tap the one you like and your next video will use it.</p>
+        <div class="looks" id="looks">
+          <button type="button" data-look="sweep"><canvas width="540" height="400"></canvas><b>Sweep</b><span>Colour fills each word as it is said</span></button>
+          <button type="button" data-look="box"><canvas width="540" height="400"></canvas><b>Highlight</b><span>A yellow box jumps from word to word</span></button>
+          <button type="button" data-look="single"><canvas width="540" height="400"></canvas><b>One word</b><span>One big word at a time, for fast talkers</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="guides">
+      <div class="wrap">
+        <h2>Get more from every clip</h2>
+        <ul class="guides">
+          <li><a href="/easycut/guides/sermon-to-shorts.html"><b>Turning a sermon into shorts</b><span>Which moments travel, and how to share them with care</span></a></li>
+          <li><a href="/easycut/guides/titles-and-hashtags.html"><b>Titles and hashtags that help people find you</b><span>What each one does, with examples you can copy</span></a></li>
+          <li><a href="/easycut/guides/how-long-should-a-short-be.html"><b>How long should a short be?</b><span>Choosing between 20, 45 and 90 seconds</span></a></li>
+          <li><a href="/easycut/guides/film-a-talk.html"><b>Filming a talk so it cuts well</b><span>Small choices on the day that make better clips</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="questions">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        <details><summary>Is my video uploaded anywhere?</summary><p>No. The cutting happens inside your browser, on your own phone or computer. EasyCut downloads its listening tool to you; your video is never sent to us or to anyone else.</p></details>
+        <details><summary>Can I paste a YouTube link?</summary><p>Not here. Browsers don't allow a website to fetch videos from YouTube, and YouTube's rules don't allow it either. If the video is yours, download it from YouTube Studio and choose the file.</p></details>
+        <details><summary>How long does it take?</summary><p>It depends on your device. On an ordinary laptop, a ten-minute talk is read in about a minute, and each clip then takes roughly as long to make as it does to play. The first time also includes a 29 MB download.</p></details>
+        <details><summary>Which browsers work?</summary><p>Chrome or Edge on a computer works best. Recent Android phones with Chrome can do it too, more slowly. On an iPhone, use Safari on the latest iOS. Firefox on Android can't edit video yet.</p></details>
+        <details><summary>Which languages does it understand?</summary><p>English, for now. With other languages or music it still cuts the liveliest parts, choosing by sound, and leaves the captions off.</p></details>
+        <details><summary>May I post the clips?</summary><p>Yes, when the video is yours or you have permission from the person who made it. EasyCut adds no watermark.</p></details>
+      </div>
+    </section>
+  </main>
+  <div id="drop" class="drop" hidden><p>Drop it to start cutting</p></div>
+  <footer><div>
+  <p>EasyCut turns long videos into shorts, on your own device.</p>
+  <a href="/easycut/">Home</a><a href="/easycut/#guides">Guides</a><a href="/easycut/privacy.html">Privacy</a><a href="https://oware-junior.github.io/">Junior Kofi Studios</a>
+</div></footer>
+</body>
+</html>
