@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create a video | EasyCut</title>
+  <script>try{var t=localStorage.getItem("easycut-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+  <meta name="description" content="Choose a long video, get the best moments as vertical clips, then edit the captions, the framing and the length before you save. Free, in your browser.">
+  <link rel="canonical" href="https://oware-junior.github.io/easycut/create.html">
+  <link rel="icon" href="/easycut/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/easycut/icon-192.png">
+  <link rel="manifest" href="/easycut/site.webmanifest">
+  <meta name="theme-color" content="#ffe600">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EasyCut">
+  <meta property="og:title" content="Create a video | EasyCut">
+  <meta property="og:description" content="Choose a long video, get the best moments as vertical clips, then edit the captions, the framing and the length before you save. Free, in your browser.">
+  <meta property="og:url" content="https://oware-junior.github.io/easycut/create.html">
+  <meta property="og:image" content="https://oware-junior.github.io/easycut/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-site-verification" content="3TnFL3zifFmgVDOp8NmjQGv8_WPX1Ko1ZAe46YGJndg">
+  <meta name="google-adsense-account" content="ca-pub-3960268263986947"><!--noads-->
+  <script type="module" crossorigin src="/easycut/assets/create-Dcf_9v0y.js"></script>
+  <link rel="modulepreload" crossorigin href="/easycut/assets/theme-Cn5bcDZm.js">
+  <link rel="modulepreload" crossorigin href="/easycut/assets/youtube-kmuGxnhP.js">
+  <link rel="stylesheet" crossorigin href="/easycut/assets/theme-CmNkSeoc.css">
+</head>
+<body class="app">
+  <header class="top">
+  <a class="brand" href="/easycut/"><img src="/easycut/icon-192.png" alt="" width="36" height="36">EasyCut</a>
+  <nav aria-label="Main"><a class="wide" href="/easycut/#captions">Captions</a><a class="wide" href="/easycut/#guides">Guides</a><a class="wide" href="/easycut/#questions">Questions</a></nav>
+  <button id="theme" class="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="currentColor"/><g class="sun" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+  <a class="button create" href="/easycut/create.html">Create a video</a>
+</header>
+  <main>
+    <p id="notice" class="notice" role="status" hidden><span></span> <button class="link" type="button"></button></p>
+
+    <section id="start" class="start">
+      <h1>Create a video</h1>
+      <div id="resume" class="resume" hidden>
+        <div id="resumePics" class="pics"></div>
+        <div><h2>Carry on where you stopped</h2><p id="resumeText" class="dim"></p>
+          <div class="row"><label class="button" for="file">Choose the same video</label><button id="forget" class="button quiet" type="button">Clear it</button></div></div>
+      </div>
+      <div class="ways">
+        <input id="file" class="sr" type="file" accept="video/*,.mkv,.mov,.mp4,.webm">
+        <label class="dropzone" for="file">
+          <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M24 33V9m0 0-9 9m9-9 9 9M8 31v5a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>Choose a video</b>
+          <span id="dropHint">or drop it here. MP4, MOV, MKV or WebM, up to 4 hours.</span>
+        </label>
+        <div class="linkbox">
+          <form id="linkForm"><label for="link">Is your video on YouTube?</label>
+            <div class="join"><input id="link" type="text" inputmode="url" autocomplete="off" placeholder="Paste the YouTube link"><button class="button" type="submit">Use link</button></div>
+          </form>
+          <p id="linkNote" class="hint" role="status">EasyCut reads the title, then takes you to the download page for videos on your own channel.</p>
+          <div id="linked" hidden>
+            <div class="found"><img id="linkedImage" alt="" width="160" height="90"><p><b id="linkedTitle"></b><span id="linkedChannel" class="dim"></span></p></div>
+            <ol class="steps">
+              <li><a id="studioLink" class="button" target="_blank" rel="noopener">Open in YouTube Studio</a><span>Sign in to the channel, open the ⋮ menu and press Download.</span></li>
+              <li><label class="button quiet" for="file">Choose the downloaded file</label><span>The title and speaker are filled in from the link.</span></li>
+            </ol>
+            <p class="hint">Not your channel? Ask its owner for the file. YouTube doesn't let websites take videos from a link, so EasyCut can't fetch it for you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <form id="setup" class="setup" hidden>
+      <div class="phone"><video id="peek" muted playsinline loop></video></div>
+      <div class="fields">
+        <h1 id="fileName"></h1>
+        <label class="field" for="speaker"><span>Who is speaking?</span>
+          <input id="speaker" type="text" maxlength="50" autocomplete="off" placeholder="Their name, for titles and hashtags">
+        </label>
+        <fieldset class="field"><legend>How many clips?</legend><div class="pick">
+          <label><input type="radio" name="count" value="3"><span>3</span></label>
+          <label><input type="radio" name="count" value="5" checked><span>5</span></label>
+          <label><input type="radio" name="count" value="10"><span>10</span></label>
+        </div></fieldset>
+        <fieldset class="field"><legend>How long should each one be?</legend><div class="pick">
+          <label><input type="radio" name="length" value="15-30"><span>15–30 s</span></label>
+          <label><input type="radio" name="length" value="30-60" checked><span>30–60 s</span></label>
+          <label><input type="radio" name="length" value="60-90"><span>60–90 s</span></label>
+        </div></fieldset>
+        <fieldset id="earField" class="field"><legend>Listening</legend><div class="pick">
+          <label><input type="radio" name="ear" value="quick" checked><span>Quick <small>29 MB</small></span></label>
+          <label><input type="radio" name="ear" value="better"><span>Careful <small>106 MB</small></span></label>
+        </div><p class="hint">Downloaded once, then kept. Careful listens twice to the parts it picks, so captions have fewer mistakes, above all with accents.</p></fieldset>
+        <div class="row"><button class="button" type="submit">Find my clips</button><label class="button quiet" for="file">Choose another</label></div>
+      </div>
+    </form>
+
+    <section id="work" class="work" hidden>
+      <h1 id="stageName" role="status"></h1>
+      <p id="stageNote" class="dim"></p>
+      <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <p id="heard" class="heard" aria-hidden="true"></p>
+      <button id="cancel" class="button quiet" type="button">Cancel</button>
+    </section>
+
+    <section id="problem" class="problem" role="alert" hidden><p></p><label class="button" for="file">Choose a video</label></section>
+
+    <section id="editor" class="editor" hidden>
+      <div class="editor-head">
+        <h1 id="projectName"></h1>
+        <div class="row"><button id="saveAll" class="button quiet" type="button">Save all clips</button><button id="again" class="button quiet" type="button">Find other clips</button><label class="button quiet" for="file">New video</label></div>
+      </div>
+      <ol id="clips" class="clips" aria-label="Your clips"></ol>
+      <div class="desk">
+        <div class="screen">
+          <div class="phone"><canvas id="preview" width="540" height="960" role="img" aria-label="Preview of the clip"></canvas><p id="previewNote" class="preview-note" hidden></p><p id="finding" class="preview-note" role="status" hidden>Finding the speaker…</p></div>
+          <video id="source" playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+        </div>
+        <div class="tools">
+          <div class="tabs" role="tablist" aria-label="Edit">
+            <button type="button" role="tab" id="tab-words" aria-controls="pane-words">Words</button><button type="button" role="tab" id="tab-look" aria-controls="pane-look">Captions</button><button type="button" role="tab" id="tab-frame" aria-controls="pane-frame">Framing</button><button type="button" role="tab" id="tab-post" aria-controls="pane-post">Post</button>
+          </div>
+          <div id="pane-words" class="pane" role="tabpanel" aria-labelledby="tab-words">
+            <p id="wordsHint" class="hint"></p>
+            <div id="words" class="transcript"></div>
+          </div>
+          <div id="pane-look" class="pane" role="tabpanel" aria-labelledby="tab-look">
+            <div class="styles" id="looks">
+              <button type="button" data-look="sweep"><canvas width="360" height="150"></canvas>Sweep</button>
+              <button type="button" data-look="box"><canvas width="360" height="150"></canvas>Highlight</button>
+              <button type="button" data-look="single"><canvas width="360" height="150"></canvas>One word</button>
+              <button type="button" data-look="off"><canvas width="360" height="150"></canvas>None</button>
+            </div>
+            <div class="field"><span id="colorName">Colour</span><div id="colors" class="colors" role="group" aria-labelledby="colorName"></div></div>
+            <label class="field" for="size"><span>Size</span><input id="size" type="range" min="0.6" max="1.5" step="0.05"></label>
+            <label class="field" for="height"><span>Height</span><input id="height" type="range" min="0.1" max="0.9" step="0.01"></label>
+            <p class="hint">You can also drag the captions up or down in the preview.</p>
+            <button id="everywhere" class="button quiet" type="button">Use this style on every clip</button>
+          </div>
+          <div id="pane-frame" class="pane" role="tabpanel" aria-labelledby="tab-frame">
+            <fieldset class="field"><legend>What to show</legend><div class="pick stack">
+              <label><input type="radio" name="view" value="follow"><span>Follow the speaker</span></label>
+              <label><input type="radio" name="view" value="fit"><span>Whole picture, blurred edges</span></label>
+              <label><input type="radio" name="view" value="move"><span>Choose the spot myself</span></label>
+            </div></fieldset>
+            <label id="moveField" class="field" for="move"><span>Left or right</span><input id="move" type="range" min="0" max="1" step="0.005"></label>
+            <p id="frameHint" class="hint"></p>
+          </div>
+          <div id="pane-post" class="pane" role="tabpanel" aria-labelledby="tab-post">
+            <p id="why" class="hint"></p>
+            <label class="field" for="title"><span>Title</span><textarea id="title" rows="2" maxlength="100"></textarea></label>
+            <div class="row"><button id="another" class="link" type="button">Try another title</button><button id="rewrite" class="link" type="button">Write again from the captions</button></div>
+            <div class="platforms" id="platforms" role="group" aria-label="Write it for"><button type="button" data-where="tiktok">TikTok</button><button type="button" data-where="youtube">YouTube</button><button type="button" data-where="instagram">Instagram</button></div>
+            <textarea id="text" rows="8" aria-label="Caption and hashtags"></textarea>
+            <button id="copy" class="button quiet" type="button">Copy text</button>
+          </div>
+        </div>
+      </div>
+      <div class="dock">
+        <button id="play" class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg></button>
+        <div class="timeline" id="timeline">
+          <canvas id="track" aria-hidden="true"></canvas>
+          <i id="needle"></i>
+          <button type="button" class="handle from" id="from" role="slider" aria-label="Clip start"></button>
+          <button type="button" class="handle to" id="to" role="slider" aria-label="Clip end"></button>
+        </div>
+        <span id="length" class="length"></span>
+        <div class="out">
+          <button id="save" class="button" type="button">Save clip</button>
+          <button id="share" class="button" type="button" hidden>Share</button>
+          <button id="download" class="button" type="button" hidden>Download</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="drop" class="drop" hidden><p>Drop it to start</p></div>
+  <footer><div>
+  <p>EasyCut turns long videos into shorts, on your own device.</p>
+  <a href="/easycut/">Home</a><a href="/easycut/#guides">Guides</a><a href="/easycut/privacy.html">Privacy</a><a href="https://oware-junior.github.io/">Junior Kofi Studios</a>
+</div></footer>
+</body>
+</html>
