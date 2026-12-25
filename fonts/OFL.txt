@@ -91,3 +91,11 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+---
+The other fonts in this folder are used under the same SIL Open Font License, Version 1.1:
+ui.woff2       Onest, Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
+anton.woff2    Anton, Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+poppins.woff2  Poppins, Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+bangers.woff2  Bangers, Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
+bebas.woff2    Bebas Neue, Copyright 2010 Dharma Type
+lora.woff2     Lora, Copyright 2011 The Lora Project Authors, with Reserved Font Name "Lora"

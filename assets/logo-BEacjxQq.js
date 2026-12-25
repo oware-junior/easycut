@@ -1,0 +1,1 @@
+async function e(e){try{let t=await createImageBitmap(e),n=Math.min(1,800/Math.max(t.width,t.height)),r=document.createElement(`canvas`);return r.width=Math.max(1,Math.round(t.width*n)),r.height=Math.max(1,Math.round(t.height*n)),r.getContext(`2d`).drawImage(t,0,0,r.width,r.height),await new Promise(e=>r.toBlob(e,`image/png`))}catch{return null}}export{e as t};
